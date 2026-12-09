@@ -1,0 +1,8 @@
+@media(min-width:740px){.home-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.home-layout>.wide{grid-column:1/-1}
+.shell{padding:28px 25px 100px}
+}
+@media(max-width:370px){.grid{grid-template-columns:1fr}
+.big{font-size:27px}
+}
+

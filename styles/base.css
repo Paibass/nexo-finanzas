@@ -1,0 +1,25 @@
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:12px;background:var(--accent);color:#152b1e;padding:10px 14px;font-weight:700;cursor:pointer}
+button.secondary{background:#2b3930;color:var(--text)}
+button.danger{background:#3d2928;color:var(--bad)}
+button.tiny{padding:6px 10px;font-size:12px}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{width:100%;background:#121a15;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;min-width:0}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 12px}
+label input,label select,label textarea{display:block;margin-top:5px}
+h1,h2,h3,p{margin:0}
+h1{font-size:27px;letter-spacing:-.8px}
+h2{font-size:17px;margin-bottom:12px}
+h3{font-size:15px}
+small,.muted{color:var(--muted)}
+.good{color:var(--accent)}
+.bad{color:var(--bad)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wrap{flex-wrap:wrap}
+.stack{display:grid;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;min-width:0}
+.hero{background:linear-gradient(125deg,#254c38,#1b3025);border-color:#43634e}
+.big{font-size:clamp(26px,6vw,40px);font-weight:720;letter-spacing:-1.3px;overflow-wrap:anywhere}
+.metric{font-size:21px;font-weight:700;letter-spacing:-.5px}
+

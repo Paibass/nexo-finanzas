@@ -1,0 +1,43 @@
+/* Touch targets, safe areas and mobile-first sheets. */
+:root { --nav-height: 76px; }
+body { min-height:100dvh; -webkit-tap-highlight-color:transparent; }
+.shell { padding-top: max(20px, env(safe-area-inset-top)); padding-bottom:calc(115px + env(safe-area-inset-bottom)); }
+button { min-height:44px; touch-action:manipulation; }
+button.tiny { min-height:36px; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+input,select,textarea { font-size:16px; min-height:46px; }
+nav { backdrop-filter:blur(16px); background:rgba(23,35,28,.96); }
+nav button { min-height:55px; display:grid; align-content:center; justify-items:center; gap:3px; }
+nav svg { width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+nav button.active { background:#293c30; }
+header { gap:12px; margin-bottom:18px; }
+header #quick { white-space:nowrap; }
+.donut { width:min(240px,80%); }
+.item .info { overflow-wrap:anywhere; }
+.item .right { max-width:48%; }
+.amount { white-space:normal; overflow-wrap:anywhere; }
+.tabs button { min-height:42px; }
+.category-grid button { min-height:70px; }
+.category-grid b { width:38px; height:38px; }
+#modal form { display:grid; }
+#modal #submit { position:sticky; bottom:0; min-height:50px; box-shadow:0 -8px 18px var(--panel); }
+#quickMenu .stack button { text-align:left; min-height:54px; }
+#quickMenu .stack button small { display:block; font-weight:400; }
+@media(max-width:600px){
+  .shell { padding-left:14px; padding-right:14px; }
+  .panel { padding:15px; border-radius:18px; }
+  .hero .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .hero .metric { font-size:clamp(15px,4.4vw,21px); overflow-wrap:anywhere; }
+  dialog { margin: auto 0 0; width:100%; max-width:none; max-height:92dvh; border-radius:24px 24px 0 0; border-bottom:0; padding:20px 18px calc(20px + env(safe-area-inset-bottom)); }
+  dialog label { margin-bottom:16px; }
+  .actions button { min-height:40px; }
+  .tabs { scrollbar-width:none; }
+  .tabs button { font-size:12px; padding:8px 6px; }
+  #settings .item { flex-wrap:wrap; }
+  #settings .item .info { min-width:92px; }
+  #accounts .grid { grid-template-columns:1fr; }
+  nav button { font-size:10px; }
+  .big { font-variant-numeric:tabular-nums; }
+}
+@media(prefers-reduced-motion:no-preference){button { transition:background .15s ease, color .15s ease; }}
+

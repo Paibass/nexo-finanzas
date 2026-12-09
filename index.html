@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <meta content="#142922" name="theme-color"/>
+  <title>
+   Nexo · Finanzas personales
+  </title>
+  <link href="./styles/tokens.css" rel="stylesheet"/>
+  <link href="./styles/base.css" rel="stylesheet"/>
+  <link href="./styles/layout.css" rel="stylesheet"/>
+  <link href="./styles/components.css" rel="stylesheet"/>
+  <link href="./styles/responsive.css" rel="stylesheet"/>
+  <link href="./styles/mobile.css" rel="stylesheet"/>
+  <link href="./manifest.webmanifest" rel="manifest"/>
+  <link href="./assets/icon-192.png" rel="apple-touch-icon"/>
+  <link href="./assets/icon-192.png" rel="icon"/>
+ </head>
+ <body>
+  <main class="shell">
+   <header>
+    <div>
+     <div class="brand">
+      nexo
+      <span>
+       .
+      </span>
+     </div>
+     <small>
+      Tu plata, con perspectiva.
+     </small>
+    </div>
+    <button id="quick">
+     ＋ Movimiento
+    </button>
+   </header>
+   <div class="demo" hidden="" id="demo">
+    Estás viendo datos ficticios.
+    <button class="tiny secondary" id="start">
+     Empezar de cero
+    </button>
+   </div>
+   <section class="screen" id="home">
+   </section>
+   <section class="screen" hidden="" id="moves">
+   </section>
+   <section class="screen" hidden="" id="accounts">
+   </section>
+   <section class="screen" hidden="" id="plans">
+   </section>
+   <section class="screen" hidden="" id="settings">
+   </section>
+  </main>
+  <nav aria-label="Navegación principal" id="nav">
+   <button aria-current="page" class="active" data-tab="home">
+    <svg aria-hidden="true" viewbox="0 0 24 24">
+     <path d="m3 10 9-7 9 7v10H3z">
+     </path>
+     <path d="M9 20v-7h6v7">
+     </path>
+    </svg>
+    Inicio
+   </button>
+   <button data-tab="moves">
+    <svg aria-hidden="true" viewbox="0 0 24 24">
+     <path d="M4 7h15l-4-4m5 14H5l4 4">
+     </path>
+    </svg>
+    Movimientos
+   </button>
+   <button data-tab="accounts">
+    <svg aria-hidden="true" viewbox="0 0 24 24">
+     <rect height="14" rx="3" width="18" x="3" y="5">
+     </rect>
+     <path d="M3 10h18m-5 5h2">
+     </path>
+    </svg>
+    Cuentas
+   </button>
+   <button data-tab="plans">
+    <svg aria-hidden="true" viewbox="0 0 24 24">
+     <rect height="16" rx="3" width="18" x="3" y="5">
+     </rect>
+     <path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2">
+     </path>
+    </svg>
+    Planificación
+   </button>
+   <button data-tab="settings">
+    <svg aria-hidden="true" viewbox="0 0 24 24">
+     <circle cx="12" cy="12" r="3">
+     </circle>
+     <path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2">
+     </path>
+    </svg>
+    Ajustes
+   </button>
+  </nav>
+  <dialog aria-labelledby="modalTitle" id="modal">
+   <form id="form">
+    <div class="row">
+     <h2 id="modalTitle">
+     </h2>
+     <button class="secondary tiny" id="close" type="button">
+      ✕
+     </button>
+    </div>
+    <div id="fields">
+    </div>
+    <div class="bad" id="error" role="alert">
+    </div>
+    <button id="submit" style="width:100%;margin-top:12px">
+     Guardar
+    </button>
+   </form>
+  </dialog>
+  <dialog aria-labelledby="quickTitle" id="quickMenu">
+   <div class="row">
+    <h2 id="quickTitle">
+     Nuevo movimiento
+    </h2>
+    <button aria-label="Cerrar" class="secondary" id="quickClose" type="button">
+     ✕
+    </button>
+   </div>
+   <div class="stack">
+    <button class="secondary" data-quick="entry" type="button">
+     Ingreso o gasto
+     <small>
+      Efectivo, banco o billetera
+     </small>
+    </button>
+    <button class="secondary" data-quick="purchase" type="button">
+     Compra con tarjeta
+     <small>
+      Una o varias cuotas
+     </small>
+    </button>
+    <button class="secondary" data-quick="transfer" type="button">
+     Transferencia
+     <small>
+      Entre tus cuentas
+     </small>
+    </button>
+    <button class="secondary" data-quick="repeat" type="button">
+     Movimiento recurrente
+     <small>
+      Suscripciones, servicios o ingresos
+     </small>
+    </button>
+   </div>
+  </dialog>
+  <script src="./src/app.js" type="module">
+  </script>
+ </body>
+</html>
+

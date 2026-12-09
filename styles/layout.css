@@ -1,0 +1,9 @@
+.shell{max-width:980px;margin:auto;padding:22px 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{font-size:30px;font-weight:800;letter-spacing:-2px}
+.brand span{color:var(--accent)}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#17231c;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));gap:3px}
+nav button{background:transparent;color:var(--muted);flex:1;max-width:150px;font-size:11px;padding:6px 3px;white-space:nowrap}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.active{color:var(--accent);background:#293c30}
+
