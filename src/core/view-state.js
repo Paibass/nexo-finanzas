@@ -8,3 +8,6 @@ export function setAnchor(v) { anchor = v; }
 export function setCustomFrom(v) { customFrom = v; }
 export function setCustomTo(v) { customTo = v; }
 export function setMoveFilter(v) { moveFilter = v; }
+
+export let reportCurrency = 'ARS';
+export function setReportCurrency(v) { reportCurrency = v === 'USD' ? 'USD' : 'ARS'; }

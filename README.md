@@ -1,15 +1,18 @@
 # Nexo Finanzas
 
-Gestor de finanzas personales pensado para Argentina y para usar principalmente desde el celular. Basado en Nexo v0.3, con código modular y diseño responsive.
+Gestor de finanzas personales pensado para Argentina y para usar principalmente desde el celular. Versión 0.5, basada en Nexo v0.4, con código modular y diseño responsive.
 
 ## Funciones
 
 - Cuentas bancarias, efectivo, billeteras, fondos y múltiples tarjetas de crédito.
 - Categorías personalizables, ingresos, gastos y transferencias.
-- Compras en 1 a 60 cuotas, con o sin recargo, cierres y vencimientos.
-- Pagos e ingresos recurrentes semanales, mensuales, anuales o únicos. Se confirman manualmente.
+- Carga unificada de gastos: al seleccionar una tarjeta aparecen cuotas, intereses y primer vencimiento.
+- ARS por defecto y USD seleccionable; saldos y gráficos separados por moneda.
+- Edición de ingresos, gastos, transferencias, compras sin cuotas pagadas y cuenta/fecha del pago de tarjeta.
+- Botón Pagar tarjeta desde Cuentas para registrar cancelación total por moneda; también se puede pagar un resumen desde Planificación.
+- Pagos e ingresos recurrentes semanales, mensuales, anuales o únicos. Se confirman manualmente, incluso los cargos recurrentes en tarjetas.
 - Estadísticas por fecha y cuenta, y capacidad de gasto estimada con historial o ingreso manual.
-- Respaldo e importación JSON, compatible con respaldos válidos de v0.3.
+- Respaldo e importación JSON, compatible con respaldos válidos de v0.3/v0.4 (movimientos antiguos sin moneda se interpretan como ARS).
 - Manifest y service worker para instalación como PWA y acceso offline tras cargar por primera vez.
 
 ## Ejecutar localmente
@@ -47,6 +50,7 @@ src/
     view-state.js        # Filtros y pantalla activa
   domain/
     accounts.js          # Saldos y deuda
+    transactions.js      # Registro, edición y pago de tarjeta
     schedule.js          # Cuotas, vencimientos y recurrencias
     statistics.js        # Agrupación y filtros temporales
     forecast.js          # Estimación de capacidad de gasto
@@ -70,5 +74,4 @@ Con Node.js 22 o posterior: `npm test`. No requiere instalar paquetes. Para desp
 
 Los datos quedan en el almacenamiento local del navegador, sin cifrado propio, cuenta de usuario ni sincronización entre equipos. No subir respaldos JSON con datos personales al repositorio. Para pasar datos de la versión HTML anterior o de otro dispositivo, exportar el respaldo desde Ajustes e importarlo en el nuevo navegador. Hacer copias regularmente: borrar datos del navegador puede eliminarlos. El primer inicio muestra datos ficticios; usar «Empezar de cero» para comenzar.
 
-La proyección es orientativa, depende de los datos registrados y no garantiza liquidez diaria. Los pagos de tarjeta son resúmenes completos y los movimientos recurrentes deben confirmarse. Solo pesos argentinos; todavía no admite pagos parciales de tarjeta, recurrencias sobre tarjetas, adjuntos ni sincronización. El acceso offline y la instalación PWA requieren HTTPS o localhost y están pendientes de verificación en un dispositivo real.
-"# nexo-finanzas" 
+La proyección es orientativa, depende de los datos registrados y no garantiza liquidez diaria. Los pagos de tarjeta se registran por resumen o deuda total por moneda. No ejecutan pagos bancarios reales. La cancelación total de cuotas futuras debe haber sido confirmada por el banco. Los movimientos recurrentes se confirman manualmente. Las monedas no se convierten: para pagar USD debe haber saldo USD en la cuenta de origen. La proyección de capacidad de gasto es solo en ARS. No admite pagos parciales, conversión de moneda, adjuntos ni sincronización. Las compras con pagos registrados requieren anular los pagos antes de editar el consumo. El acceso offline y la instalación PWA requieren HTTPS o localhost y están pendientes de verificación en un dispositivo real.

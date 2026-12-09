@@ -1,7 +1,8 @@
 import { $, uid, fmt, today, day, month } from "./core/utils.js";
 import { S, save, replaceState, validBackup } from "./core/store.js";
 import { blank } from "./core/seed.js";
-import { filter, period, anchor, setFilter, setKind, setPeriod, setMoveFilter, setAnchor, setCustomFrom, setCustomTo } from "./core/view-state.js";
+import { filter, period, anchor, setFilter, setKind, setPeriod, setMoveFilter, setAnchor, setCustomFrom, setCustomTo, setReportCurrency } from "./core/view-state.js";
+import { registerOccurrence } from "./domain/transactions.js";
 import { occurrences } from "./domain/schedule.js";
 import { open, chooseCategory } from "./ui/forms.js";
 import { render, tab } from "./ui/render.js";
@@ -22,7 +23,7 @@ $('start').onclick = () => { if (confirm('¿Empezar sin los datos de ejemplo?'))
     render();
 } };
 document.addEventListener('click', e => { let b = e.target.closest('button'); if (!b)
-    return; let { tab: t, kind: k, period: p, mfilter, choose, action: a, id } = b.dataset; if (t) {
+    return; let { tab: t, kind: k, period: p, mfilter, choose, action: a, id } = b.dataset; if (b.dataset.currency) { setReportCurrency(b.dataset.currency); renderHome(); return; } if (t) {
     tab(t);
     return;
 } if (k) {
@@ -68,6 +69,7 @@ else if (a === 'delplan') {
     }
     if (!confirm('¿Eliminar compromiso y vencimientos futuros?'))
         return;
+    let p=S.plans.find(x=>x.id===id); if(p?.planKey) S.done=S.done.filter(k=>k!==p.planKey);
     S.plans = S.plans.filter(x => x.id !== id);
 }
 else if (a === 'delaccount') {
@@ -92,10 +94,9 @@ else if (a === 'delcat') {
 }
 else if (a === 'settle') {
     let x = occurrences(month(today, 6)).find(x => x.key === id);
-    if (!x || !confirm('¿Registrar ' + x.name + ' hoy por ' + fmt(x.amount) + '?'))
+    if (!x || !confirm('¿Registrar ' + x.name + ' hoy por ' + fmt(x.amount,x.currency) + '?'))
         return;
-    S.done.push(x.key);
-    S.moves.push({ id: uid(), name: x.name, type: x.type, amount: x.amount, account: x.account, cat: x.cat, date: today, planKey: x.key, regular: x.type === 'in' });
+    try { registerOccurrence(x); } catch(err) { alert(err.message); return; }
 }
 else if (a === 'reset') {
     if (!confirm('¿Borrar todos los datos?'))
@@ -106,7 +107,7 @@ else if (a === 'reset') {
 else if (a === 'export') {
     let link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' }));
-    link.download = 'nexo-v03-respaldo.json';
+    link.download = 'nexo-v05-respaldo.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     return;
@@ -139,7 +140,7 @@ document.addEventListener('change', async (e) => { let t = e.target; if (t.id ==
         render();
     }
     catch {
-        alert('El archivo no es un respaldo válido de Nexo v0.3.');
+        alert('El archivo no es un respaldo válido de Nexo.');
     }
 } });
 save();
